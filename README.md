@@ -1,14 +1,60 @@
 # Frogish Translator
 
-React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
+A pond-themed web app that instantly translates English into **Frogish**, a letter-by-letter
+cipher where every English letter becomes its own little frog-word.
 
-- `pnpm dev`: development server; honors `PORT` (default 3000).
-- `pnpm build` / `pnpm start`: build and serve `dist/index.js` and `dist/public/`.
-- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes.
-- `pnpm check` / `pnpm test`: types and application tests.
+## The Frogish alphabet
 
-Start with the Webdev skill's default-template guide. Platform login, storage, payments and service contracts live in its shared references; read the relevant capability before extending its helper.
+| Letter | Frogish | Letter | Frogish | Letter | Frogish |
+| --- | --- | --- | --- | --- | --- |
+| a | tib | j | tif | s | Steve |
+| b | ib | k | tur | t | Theodore |
+| c | buh | l | ur | u | tub |
+| d | tuh | m | meep | v | tea |
+| e | evan | n | neep | w | wub |
+| f | tef | o | ot | x | text |
+| g | gur | p | pib | y | yib |
+| h | tibi | q | bbq (pronounced "beebeeq") | z | ibber |
+| i | ih | r | rib | | |
 
-`server/_core/publicConfig.ts` exposes only named public runtime values. Private keys stay server-side. The platform serves managed `/manus-storage/` assets; the application does not register a second proxy.
+### Rules
 
-Platform configuration is readable and editable through `webdev.config`. Default settings are initial values, not enforced constraints. The agent may modify the files, commands and configuration or follow the flexible guide for another stack.
+- Each letter becomes its frog-word; frog-words inside a word are separated by **one space**,
+  and words are separated by **two spaces** (`hello world` → `tibi evan ur ur ot  wub ot rib ur tuh`).
+- Capital letters get capital frog-words (`Hello` → `Tibi evan ur ur ot`). `Steve` and `Theodore`
+  are names, so they are always capitalized. `q` is `bbq`, `Q` is `BBQ`.
+- Punctuation, digits and line breaks keep their place.
+- The double spaces make the text decodable: the **Frogish → English** toggle reads it back.
+
+## Features
+
+- Instant translation while you type, plus a Frogish → English decode mode and a swap button
+- Copy button with a "Ribbit! Copied." confirmation
+- Phrasebook of 26 common phrases (tap a card to load it into the translator, copy from each card)
+- Frog alphabet guide and a short "how it works" explainer
+- Pond theme: storybook pond art, a blinking and bobbing SVG frog, floating bubbles, ripple accents
+- Fully client-side, responsive, no accounts or backend
+
+## Getting started
+
+```bash
+pnpm install
+pnpm dev:static     # http://localhost:3000
+pnpm test           # vitest (cipher and helpers)
+pnpm check          # TypeScript
+pnpm build:static   # production build in dist/public
+```
+
+## Project layout
+
+```
+client/src/lib/frogish.ts              cipher, alphabet data, phrasebook data (with frogish.test.ts)
+client/src/components/translator/      the translator card
+client/src/components/phrasebook/      phrasebook grid and filters
+client/src/components/alphabet/        the 26-tile alphabet guide
+client/src/components/site/            header, hero, footer, mascot, decorations
+client/public/                         favicon, route manifest
+requirements.md, architecture.md       product requirements and design notes
+```
+
+Built with React 19, TypeScript, Vite, Tailwind CSS v4 and shadcn/ui.
