@@ -22,11 +22,6 @@ u tub · v tea · w wub · x text · y yib · z ibber
    loads it into the translator; each phrase can be copied individually.
 4. **Pond theme** — lily-pad, water, ripple and frog visuals, a playful frog mascot.
 5. Responsive layout for mobile and desktop.
-6. **Hear it** (added after first build: "let me be able to hear it") — a Listen button next to
-   Copy reads the current result aloud (Frogish in English → Frogish mode, English in decode mode),
-   and every phrasebook card has a speaker button. Uses the browser's built-in speech synthesis
-   (no server); the q frog-word "bbq" is spoken "beebeeq"; playback stops when the text or
-   direction changes; buttons are hidden when speech synthesis is unavailable.
 
 ## Additions that support the core request
 
@@ -37,5 +32,6 @@ u tub · v tea · w wub · x text · y yib · z ibber
 ## Non-goals
 
 - Accounts, saved history, database, sharing links.
-- Downloadable audio files or voice cloning (plain speech synthesis is enough).
+- Audio playback: a Listen button was added on request ("let me be able to hear it") and then
+  removed again ("remove the listen"). Do not add it back without being asked.
 - Grammar or word-level vocabulary — Frogish is strictly letter-by-letter per the user's rules.

@@ -17,8 +17,8 @@ const STEPS = [
   {
     number: "3",
     icon: Copy,
-    title: "Copy, listen, ribbit",
-    body: "Press Listen to hear it read aloud (q sounds like “beebeeq”), or copy the Frogish and send it to a friend. Keep the double spaces so they can decode it back.",
+    title: "Copy and ribbit",
+    body: "Grab the Frogish and send it to a friend. Keep the double spaces between words so they can decode it back.",
   },
 ];
 
