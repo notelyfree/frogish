@@ -37,7 +37,18 @@ function App() {
         // switchable
       >
         <TooltipProvider>
-          <Toaster />
+          <Toaster
+            position="bottom-center"
+            theme="light"
+            closeButton={false}
+            toastOptions={{
+              classNames: {
+                toast: "!rounded-2xl font-sans !border-lily/30",
+                title: "font-extrabold",
+                description: "font-semibold !text-pond-green",
+              },
+            }}
+          />
           <Router />
         </TooltipProvider>
       </ThemeProvider>
