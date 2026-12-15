@@ -1,9 +1,11 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Copy } from "lucide-react";
 import { toast } from "sonner";
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { SpeakButton } from "@/components/site/SpeakButton";
+import { useSpeech } from "@/hooks/useSpeech";
 import { copyToClipboard } from "@/lib/clipboard";
-import { PHRASES, PHRASE_CATEGORIES, type PhraseCategory } from "@/lib/frogish";
+import { PHRASES, PHRASE_CATEGORIES, toSpeakable, type PhraseCategory } from "@/lib/frogish";
 import { cn } from "@/lib/utils";
 
 type Filter = PhraseCategory | "all";
@@ -27,6 +29,28 @@ interface PhrasebookProps {
 
 export function Phrasebook({ onUsePhrase }: PhrasebookProps) {
   const [filter, setFilter] = useState<Filter>("all");
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const speech = useSpeech();
+
+  // Forget which card was speaking once playback finishes or is cancelled.
+  useEffect(() => {
+    if (!speech.speaking) setSpeakingId(null);
+  }, [speech.speaking]);
+
+  // Stop reading when the list changes.
+  useEffect(() => {
+    speech.stop();
+  }, [filter, speech.stop]);
+
+  const toggleListen = (id: string, frogish: string) => {
+    if (speakingId === id && speech.speaking) {
+      speech.stop();
+      setSpeakingId(null);
+      return;
+    }
+    setSpeakingId(id);
+    speech.speak(toSpeakable(frogish));
+  };
 
   const counts = useMemo(() => {
     const result = new Map<PhraseCategory, number>();
@@ -61,7 +85,7 @@ export function Phrasebook({ onUsePhrase }: PhrasebookProps) {
             eyebrow="Phrasebook"
             title="Pocket phrases for"
             highlight="pondside chats."
-            sub="Tap any card to load it into the translator, or grab its Frogish with the copy button."
+            sub="Tap any card to load it into the translator, or use the icons to hear it read aloud and copy its Frogish."
           />
           <div className="flex flex-wrap gap-2 lg:justify-end" role="tablist" aria-label="Phrase categories">
             <button
@@ -122,14 +146,25 @@ export function Phrasebook({ onUsePhrase }: PhrasebookProps) {
                 >
                   {CATEGORY_LABEL[phrase.category]}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => handleCopy(phrase.en, phrase.frogish)}
-                  aria-label={`Copy the Frogish for “${phrase.en}”`}
-                  className="relative z-10 rounded-full p-2 text-pond-green transition hover:bg-lily-light hover:text-pond-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lily/50"
-                >
-                  <Copy className="size-4" aria-hidden="true" />
-                </button>
+                <div className="relative z-10 flex items-center gap-1">
+                  {speech.supported ? (
+                    <SpeakButton
+                      speaking={speakingId === phrase.id && speech.speaking}
+                      onToggle={() => toggleListen(phrase.id, phrase.frogish)}
+                      label={`Hear the Frogish for “${phrase.en}”`}
+                      stopLabel={`Stop reading “${phrase.en}”`}
+                    />
+                  ) : null}
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(phrase.en, phrase.frogish)}
+                    aria-label={`Copy the Frogish for “${phrase.en}”`}
+                    title="Copy the Frogish"
+                    className="inline-flex size-8 items-center justify-center rounded-full text-pond-green transition hover:bg-lily-light hover:text-pond-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lily/50"
+                  >
+                    <Copy className="size-4" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
 
               <div className="pointer-events-none flex flex-1 flex-col gap-3">

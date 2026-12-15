@@ -19,6 +19,9 @@ a copy button, a clickable phrasebook, a frog alphabet guide, and a lily-pond th
 - UI pieces: `client/src/components/site/` (header, footer, mascot, decorations),
   `client/src/components/translator/`, `client/src/components/phrasebook/`,
   `client/src/components/alphabet/`.
+- Speech: `client/src/hooks/useSpeech.ts` wraps the Web Speech API (`speechSynthesis`) with
+  start/stop and voice selection; `client/src/components/site/SpeakButton.tsx` is the shared
+  Listen/Stop button; `toSpeakable()` in the cipher module turns "bbq" into "beebeeq" for speech.
 - Fonts: Fredoka (display) + Nunito (body) from Google Fonts in `client/index.html`.
 - Art: generated storybook pond hero (`client/public/images/pond-hero.png`) plus inline SVG for the
   mascot, lily pads, ripples and floating bubbles (SVG lets the mascot blink and bob).

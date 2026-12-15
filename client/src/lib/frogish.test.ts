@@ -7,6 +7,7 @@ import {
   randomPhrase,
   textStats,
   toFrogish,
+  toSpeakable,
 } from "./frogish";
 
 const RULES: ReadonlyArray<readonly [string, string]> = [
@@ -140,5 +141,17 @@ describe("helpers", () => {
   it("can pick a random phrase", () => {
     const phrase = randomPhrase();
     expect(PHRASES).toContainEqual(phrase);
+  });
+
+  it("speaks the q frog-word as beebeeq", () => {
+    expect(toSpeakable("bbq tub ih buh tur")).toBe("beebeeq tub ih buh tur");
+    expect(toSpeakable("BBQ tub")).toBe("beebeeq tub");
+    expect(toSpeakable("rib rib ih bbq!")).toBe("rib rib ih beebeeq!");
+  });
+
+  it("leaves other frog-words alone when preparing speech", () => {
+    expect(toSpeakable("Steve tub neep  rib ih ib ib ih Theodore")).toBe(
+      "Steve tub neep  rib ih ib ib ih Theodore"
+    );
   });
 });

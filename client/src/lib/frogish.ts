@@ -164,6 +164,14 @@ export function countFrogWords(frogish: string): number {
   return (frogish.match(/[A-Za-z]+/g) ?? []).length;
 }
 
+/**
+ * Text prepared for speech synthesis. "bbq" (the q frog-word) is spoken as
+ * "beebeeq" so listeners hear the intended pronunciation.
+ */
+export function toSpeakable(frogish: string): string {
+  return frogish.replace(/\bbbq\b/gi, "beebeeq");
+}
+
 /* ------------------------------------------------------------------ */
 /* Phrasebook                                                          */
 /* ------------------------------------------------------------------ */

@@ -10,10 +10,13 @@ import {
   randomPhrase,
   textStats,
   toFrogish,
+  toSpeakable,
 } from "@/lib/frogish";
 import { cn } from "@/lib/utils";
 import { FrogMascot } from "@/components/site/FrogMascot";
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { SpeakButton } from "@/components/site/SpeakButton";
+import { useSpeech } from "@/hooks/useSpeech";
 
 export type TranslatorMode = "encode" | "decode";
 
@@ -38,6 +41,22 @@ export function Translator({ input, mode, onInputChange, onModeChange }: Transla
   const output = useMemo(() => (mode === "encode" ? toFrogish(input) : fromFrogish(input)), [input, mode]);
   const stats = useMemo(() => textStats(input), [input]);
   const frogWords = useMemo(() => (mode === "encode" ? countFrogWords(output) : 0), [output, mode]);
+  const spokenText = useMemo(() => (mode === "encode" ? toSpeakable(output) : output), [mode, output]);
+
+  const speech = useSpeech();
+  const speakingRef = useRef(false);
+  useEffect(() => {
+    speakingRef.current = speech.speaking;
+  }, [speech.speaking]);
+  // Stop reading as soon as the text or direction changes.
+  useEffect(() => {
+    if (speakingRef.current) speech.stop();
+  }, [input, mode, speech.stop]);
+
+  const toggleListen = useCallback(() => {
+    if (speech.speaking) speech.stop();
+    else speech.speak(spokenText);
+  }, [speech.speaking, speech.stop, speech.speak, spokenText]);
 
   const sourceLabel = mode === "encode" ? "English" : "Frogish";
   const resultLabel = mode === "encode" ? "Frogish" : "English";
@@ -225,7 +244,7 @@ export function Translator({ input, mode, onInputChange, onModeChange }: Transla
                 </div>
               )}
 
-              <div className="relative mt-4 flex justify-end">
+              <div className="relative mt-4 flex w-full flex-col gap-2 sm:flex-row sm:justify-end">
                 {copied ? (
                   <div
                     role="status"
@@ -233,6 +252,16 @@ export function Translator({ input, mode, onInputChange, onModeChange }: Transla
                   >
                     Ribbit! Copied.
                   </div>
+                ) : null}
+                {speech.supported ? (
+                  <SpeakButton
+                    size="lg"
+                    speaking={speech.speaking}
+                    disabled={!output}
+                    onToggle={toggleListen}
+                    label={mode === "encode" ? "Listen to the Frogish" : "Listen to the English"}
+                    stopLabel="Stop reading aloud"
+                  />
                 ) : null}
                 <Button
                   type="button"
@@ -244,6 +273,9 @@ export function Translator({ input, mode, onInputChange, onModeChange }: Transla
                   {copied ? <Check className="size-5" aria-hidden="true" /> : <Copy className="size-5" aria-hidden="true" />}
                   {copied ? "Copied!" : copyLabel}
                 </Button>
+                <span role="status" className="sr-only">
+                  {speech.speaking ? `Reading the ${resultLabel.toLowerCase()} aloud` : ""}
+                </span>
               </div>
             </div>
           </div>
@@ -261,7 +293,9 @@ export function Translator({ input, mode, onInputChange, onModeChange }: Transla
             <p className="flex items-start gap-2 text-xs font-semibold text-muted-foreground sm:text-sm lg:max-w-md">
               <Info className="mt-0.5 size-4 shrink-0 text-lily" aria-hidden="true" />
               <span>
-                {HINTS[mode]} <span className="hidden sm:inline">Press Ctrl/⌘ + Enter to copy.</span>
+                {HINTS[mode]}{" "}
+                {speech.supported ? "Tap Listen to hear it read aloud." : null}{" "}
+                <span className="hidden sm:inline">Press Ctrl/⌘ + Enter to copy.</span>
               </span>
             </p>
           </div>
