@@ -3,10 +3,9 @@
 A pond-themed web app that instantly translates English into **Frogish**, a letter-by-letter
 cipher where every English letter becomes its own little frog-word.
 
-## Live app
+## Repository
 
-**Try it now: [frogetranslate.manus.space](https://frogetranslate.manus.space)**
-(also reachable at [frogish-mzywch87.manus.space](https://frogish-mzywch87.manus.space)).
+**GitHub: [github.com/notelyfree/frogish](https://github.com/notelyfree/frogish)**
 
 ## The Frogish alphabet
 
