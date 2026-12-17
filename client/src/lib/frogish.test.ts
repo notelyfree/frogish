@@ -31,7 +31,7 @@ const RULES: ReadonlyArray<readonly [string, string]> = [
   ["s", "Steve"],
   ["t", "Theodore"],
   ["u", "tub"],
-  ["v", "tea"],
+  ["v", "teb"],
   ["w", "wub"],
   ["x", "text"],
   ["y", "yib"],

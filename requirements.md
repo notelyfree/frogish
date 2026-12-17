@@ -8,7 +8,7 @@ and supplied the full Frogish letter rules.
 
 a tib · b ib · c buh · d tuh · e evan · f tef · g gur · h tibi · i ih · j tif · k tur · l ur ·
 m meep · n neep · o ot · p pib · q bbq (pronounced "beebeeq") · r rib · s Steve · t Theodore ·
-u tub · v tea · w wub · x text · y yib · z ibber
+u tub · v teb · w wub · x text · y yib · z ibber
 
 ## Functional requirements
 

@@ -48,7 +48,7 @@ export const ALPHABET: readonly AlphabetEntry[] = [
   { letter: "s", syllable: "Steve", kind: "name" },
   { letter: "t", syllable: "Theodore", kind: "name" },
   { letter: "u", syllable: "tub", kind: "syllable" },
-  { letter: "v", syllable: "tea", kind: "syllable" },
+  { letter: "v", syllable: "teb", kind: "syllable" },
   { letter: "w", syllable: "wub", kind: "syllable" },
   { letter: "x", syllable: "text", kind: "syllable" },
   { letter: "y", syllable: "yib", kind: "syllable" },

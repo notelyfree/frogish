@@ -30,7 +30,7 @@ a copy button, a clickable phrasebook, a frog alphabet guide, and a lily-pond th
 | a | tib | j | tif | s | Steve |
 | b | ib | k | tur | t | Theodore |
 | c | buh | l | ur | u | tub |
-| d | tuh | m | meep | v | tea |
+| d | tuh | m | meep | v | teb |
 | e | evan | n | neep | w | wub |
 | f | tef | o | ot | x | text |
 | g | gur | p | pib | y | yib |

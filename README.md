@@ -3,6 +3,11 @@
 A pond-themed web app that instantly translates English into **Frogish**, a letter-by-letter
 cipher where every English letter becomes its own little frog-word.
 
+## Live app
+
+**Try it now: [frogetranslate.manus.space](https://frogetranslate.manus.space)**
+(also reachable at [frogish-mzywch87.manus.space](https://frogish-mzywch87.manus.space)).
+
 ## The Frogish alphabet
 
 | Letter | Frogish | Letter | Frogish | Letter | Frogish |
@@ -10,7 +15,7 @@ cipher where every English letter becomes its own little frog-word.
 | a | tib | j | tif | s | Steve |
 | b | ib | k | tur | t | Theodore |
 | c | buh | l | ur | u | tub |
-| d | tuh | m | meep | v | tea |
+| d | tuh | m | meep | v | teb |
 | e | evan | n | neep | w | wub |
 | f | tef | o | ot | x | text |
 | g | gur | p | pib | y | yib |
