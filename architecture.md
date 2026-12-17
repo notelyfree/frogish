@@ -20,7 +20,7 @@ a copy button, a clickable phrasebook, a frog alphabet guide, and a lily-pond th
   `client/src/components/translator/`, `client/src/components/phrasebook/`,
   `client/src/components/alphabet/`.
 - Fonts: Fredoka (display) + Nunito (body) from Google Fonts in `client/index.html`.
-- Art: generated storybook pond hero (`client/public/images/pond-hero.png`) plus inline SVG for the
+- Art: generated storybook pond hero (`client/public/images/hero.webp`) plus inline SVG for the
   mascot, lily pads, ripples and floating bubbles (SVG lets the mascot blink and bob).
 
 ## Frogish cipher spec (canonical)
